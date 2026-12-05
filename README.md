@@ -11,3 +11,5 @@ On a préféré lui demander un pdf afin d'apprendre à faire les choses par nou
 Un deuxième prompt a été demandé afin qu'il passe le texte en "justifié", pour que ce soit plus simple à lire.
 
 Le tutoriel créé par claude, 10 minutes plus tard est disponible dans le github.
+
+[Tutoriel_WebSIG_hotels_PostGIS_Leaflet.pdf](https://github.com/user-attachments/files/35907590/Tutoriel_WebSIG_hotels_PostGIS_Leaflet.pdf)
