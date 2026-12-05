@@ -10,6 +10,6 @@ Attention, je veux un didactiel qui m'explique comment utiliser ces outils et le
 On a préféré lui demander un pdf afin d'apprendre à faire les choses par nous même en suivant un tutoriel, afin de rendre toute la démarche la plus reproductible possible.
 Un deuxième prompt a été demandé afin qu'il passe le texte en "justifié", pour que ce soit plus simple à lire.
 
-Le tutoriel créé par claude, 10 minutes plus tard est disponible dans le github.
+Le tutoriel créé par claude, 10 minutes plus tard est disponible ici :
 
 [Tutoriel_WebSIG_hotels_PostGIS_Leaflet.pdf](https://github.com/user-attachments/files/35907590/Tutoriel_WebSIG_hotels_PostGIS_Leaflet.pdf)
