@@ -1,13 +1,13 @@
 # websig-mcpa-lot2
 
 Notre premier prompt via Claude : 
-#Écris moi un prompt propre en te basant sur celui-ci :
-#Je suis étudiant et j'ai pour tâche de créer un WebSIG via QGIS qui montrera la répartition des hôtels dans une région de France.
-#Je doit utiliser les outils pgAdmin en postgres ainsi que Leaflet et apache.
-#Rédige moi un .pdf tutoriel, pas à pas, qui explique chaque étape et décrit le fonctionnement de tout les outils utilisés, si tu utilises du code détail le également.
-#l'intégralité du projet devra être en local sur un seul ordinateur car je n'ai pas accès à un serveur distant à utiliser comme BDD.
-#Attention, je veux un didactiel qui m'explique comment utiliser ces outils et les mettre en place dans le projet sous format .PDF
-#Je ne veux pas que tu execute ce prompt, mais que tu me le réécrives afin que je te le demande dans une nouvelle discussion et partir d'une base propre.
+> Écris moi un prompt propre en te basant sur celui-ci :
+> Je suis étudiant et j'ai pour tâche de créer un WebSIG via QGIS qui montrera la répartition des hôtels dans une région de France.
+> Je doit utiliser les outils pgAdmin en postgres ainsi que Leaflet et apache.
+> Rédige moi un .pdf tutoriel, pas à pas, qui explique chaque étape et décrit le fonctionnement de tout les outils utilisés, si tu utilises du code détail le également.
+> l'intégralité du projet devra être en local sur un seul ordinateur car je n'ai pas accès à un serveur distant à utiliser comme BDD.
+> Attention, je veux un didactiel qui m'explique comment utiliser ces outils et les mettre en place dans le projet sous format .PDF
+> Je ne veux pas que tu execute ce prompt, mais que tu me le réécrives afin que je te le demande dans une nouvelle discussion et partir d'une base propre.
 
 Voici sa réponse : 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
