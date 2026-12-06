@@ -86,3 +86,14 @@ Le tutoriel créé par claude, 30min plus tard ne me convenait pas car il prenai
 
 
 Il nous a ensuité généré le pdf suivant : 
+
+[Guide_WebSIG_local_methode.pdf](https://github.com/user-attachments/files/35938598/Guide_WebSIG_local_methode.pdf)
+
+Il convient parfaitement pour les sections 1 à 9. Mais arrivé en section 10, cela devient trop technique étant donné que nous n'avons jamais vu de configuration Apache ou serveur.
+J'ai donc demandé à l'IA de modifier encore une fois le tuto en étant plus "pas à pas" à partir de la section 10 : 
+
+> Il me semble que à partir de la section 10, un projet ne diffère pas vraiment d'un autre suivant les couches qu'on a mise, ce sera toujours plus ou moins la même façon de configurer la suite du projet dans le tutoriel.
+> Si celà est vrai, peux-tu réécrire le tutoriel de façon beaucoup plus guidée, comme tu l'as fait pour ma question précédente à partir de la section 10 ? Car celà devient trop technique 
+Et voici donc le tutoriel pdf nouvellement généré : 
+[Guide_WebSIG_local_methode-1.pdf](https://github.com/user-attachments/files/35938748/Guide_WebSIG_local_methode-1.pdf)
+
