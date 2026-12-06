@@ -49,39 +49,39 @@ EXIGENCES DE QUALITÉ
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 J'ai ensuite modifié son prompt pour quelque-chose qui correspondait plus à mes attentes : 
 
-#CONTEXTE
-#Je suis étudiant en Licence Pro ATIG et je dois créer un WebSIG qui montre la répartition des hôtels dans une région de France
-#Rédige-moi un tutoriel au format .PDF (texte justifié, sauf code et cellules de tableaux), pas à pas, qui explique chaque étape, décrit le fonctionnement de tous les outils utilisés et détaille ligne par ligne tout le code fourni. Je veux un vrai didacticiel : comprendre les outils, les installer, les configurer et les #mettre en place dans le projet.
-#CONTRAINTES
-#- NE PAS CRÉER UN TUTORIEL QUI SE LIMITE AU CONTEXTE, le tutoriel doit être le plus modulable possible pour être adaptable à n'importe quel projet, ON NE SE LIMITE PAS A UN PROJET D'HOTEL DANS UNE REGION DE FRANCE, cela ne constitue qu'un exemple de projet possible. Il faut un tutoriel MODULABLE.
-#- Tout le projet doit tourner en local sur un seul ordinateur Windows 11 (pas de serveur distant). J'ai les droits administrateur.
-#- Outils imposés : PostgreSQL + PostGIS (base de données), pgAdmin 4 (administration et SQL), QGIS (préparation, contrôle et SYMBOLOGIE), Leaflet (carte web).
-#- Changement majeur par rapport à une architecture Flask + JavaScript : je ne veux PAS recopier manuellement la symbologie dans le JavaScript. La symbologie doit être définie UNE SEULE FOIS dans QGIS et apparaître automatiquement dans le navigateur. Pour cela, utiliser QGIS Server (WMS, et GetFeatureInfo pour les popups) #servi par Apache HTTP Server. Après mise en place, modifier un style dans QGIS + enregistrer le projet + recharger la page doit suffire.
-#- Apache doit aussi servir les fichiers du site (index.html, Leaflet, etc.) afin qu'il n'y ait qu'un seul serveur web à lancer, si c'est faisable proprement.
-#- Le code JavaScript doit être écrit une fois pour toutes : affichage des couches WMS de QGIS Server, sélecteur de couches, échelle, légende récupérée via GetLegendGraphic, popups via GetFeatureInfo.
-#POINTS QUE LE TUTORIEL DOIT TRAITER EN DÉTAIL
-#1. Architecture : schéma des composants (PostgreSQL/PostGIS, QGIS Desktop, QGIS Server, Apache, navigateur/Leaflet) et trajet d'une requête WMS.
-#2. Installation et configuration d'Apache sous Windows (quelle distribution choisir, où la télécharger, installation en service Windows, ports), de mod_fcgid, et liaison avec qgis_mapserv.fcgi.exe : directives httpd.conf complètes et commentées, variables d'environnement nécessaires (PATH, QGIS_PREFIX_PATH, etc.), #journaux d'erreurs à consulter.
-#3. Connexion de QGIS Server à PostGIS sans mot de passe bloquant : privilégier un fichier pg_service.conf (ou expliquer l'alternative), jamais une configuration d'authentification chiffrée que QGIS Server ne peut pas ouvrir.
-#4. Préparation du projet QGIS pour la publication : onglet « QGIS Server » des propriétés du projet (WMS, emprise, SCR publiés dont EPSG:3857, GetFeatureInfo, champs publiés), emplacement du .qgz, test GetCapabilities dans le navigateur.
-#5. Symbologie dans QGIS et démonstration de la mise à jour automatique dans le navigateur.
-#6. Page Leaflet : index.html, style.css, app.js commentés ligne par ligne (L.tileLayer.wms, GetFeatureInfo, GetLegendGraphic).
-#7. Routine de lancement à chaque séance, sauvegarde de la base, tableau de dépannage (erreurs Apache 500/404, FastCGI, variables d'environnement, droits PostgreSQL, couche invalide, SCR, cache du navigateur).
-#EXIGENCES DE QUALITÉ
-#- Vérifie par recherche web les versions actuelles et les détails propres à Windows (Apache, mod_fcgid, QGIS Server via OSGeo4W) au lieu de les supposer ; signale clairement ce qui n'a pas pu être vérifié.
-#- Teste tout le code que tu peux tester (SQL, configuration, JavaScript) avant de l'intégrer au PDF.
-#- Termine par les sources et par des pistes d'amélioration.
+> CONTEXTE
+> Je suis étudiant en Licence Pro ATIG et je dois créer un WebSIG qui montre la répartition des hôtels dans une région de France
+> Rédige-moi un tutoriel au format .PDF (texte justifié, sauf code et cellules de tableaux), pas à pas, qui explique chaque étape, décrit le fonctionnement de tous les outils utilisés et détaille ligne par ligne tout le code fourni. Je veux un vrai didacticiel : comprendre les outils, les installer, les configurer et les > mettre en place dans le projet.
+> CONTRAINTES
+> - NE PAS CRÉER UN TUTORIEL QUI SE LIMITE AU CONTEXTE, le tutoriel doit être le plus modulable possible pour être adaptable à n'importe quel projet, ON NE SE LIMITE PAS A UN PROJET D'HOTEL DANS UNE REGION DE FRANCE, cela ne constitue qu'un exemple de projet possible. Il faut un tutoriel MODULABLE.
+> - Tout le projet doit tourner en local sur un seul ordinateur Windows 11 (pas de serveur distant). J'ai les droits administrateur.
+> - Outils imposés : PostgreSQL + PostGIS (base de données), pgAdmin 4 (administration et SQL), QGIS (préparation, contrôle et SYMBOLOGIE), Leaflet (carte web).
+> - Changement majeur par rapport à une architecture Flask + JavaScript : je ne veux PAS recopier manuellement la symbologie dans le JavaScript. La symbologie doit être définie UNE SEULE FOIS dans QGIS et apparaître automatiquement dans le navigateur. Pour cela, utiliser QGIS Server (WMS, et GetFeatureInfo pour les popups) #servi par Apache HTTP Server. Après mise en place, modifier un style dans QGIS + enregistrer le projet + recharger la page doit suffire.
+> - Apache doit aussi servir les fichiers du site (index.html, Leaflet, etc.) afin qu'il n'y ait qu'un seul serveur web à lancer, si c'est faisable proprement.
+> - Le code JavaScript doit être écrit une fois pour toutes : affichage des couches WMS de QGIS Server, sélecteur de couches, échelle, légende récupérée via GetLegendGraphic, popups via GetFeatureInfo.
+> POINTS QUE LE TUTORIEL DOIT TRAITER EN DÉTAIL
+> 1. Architecture : schéma des composants (PostgreSQL/PostGIS, QGIS Desktop, QGIS Server, Apache, navigateur/Leaflet) et trajet d'une requête WMS.
+> 2. Installation et configuration d'Apache sous Windows (quelle distribution choisir, où la télécharger, installation en service Windows, ports), de mod_fcgid, et liaison avec qgis_mapserv.fcgi.exe : directives httpd.conf complètes et commentées, variables d'environnement nécessaires (PATH, QGIS_PREFIX_PATH, etc.), journaux d'erreurs à consulter.
+> 3. Connexion de QGIS Server à PostGIS sans mot de passe bloquant : privilégier un fichier pg_service.conf (ou expliquer l'alternative), jamais une configuration d'authentification chiffrée que QGIS Server ne peut pas ouvrir.
+> 4. Préparation du projet QGIS pour la publication : onglet « QGIS Server » des propriétés du projet (WMS, emprise, SCR publiés dont EPSG:3857, GetFeatureInfo, champs publiés), emplacement du .qgz, test GetCapabilities dans le navigateur.
+> 5. Symbologie dans QGIS et démonstration de la mise à jour automatique dans le navigateur.
+> 6. Page Leaflet : index.html, style.css, app.js commentés ligne par ligne (L.tileLayer.wms, GetFeatureInfo, GetLegendGraphic).
+> 7. Routine de lancement à chaque séance, sauvegarde de la base, tableau de dépannage (erreurs Apache 500/404, FastCGI, variables d'environnement, droits PostgreSQL, couche invalide, SCR, cache du navigateur).
+> EXIGENCES DE QUALITÉ
+> - Vérifie par recherche web les versions actuelles et les détails propres à Windows (Apache, mod_fcgid, QGIS Server via OSGeo4W) au lieu de les supposer ; signale clairement ce qui n'a pas pu être vérifié.
+> - Teste tout le code que tu peux tester (SQL, configuration, JavaScript) avant de l'intégrer au PDF.
+> - Termine par les sources et par des pistes d'amélioration.
 
 On a préféré lui demander un pdf afin d'apprendre à faire les choses par nous même en suivant un tutoriel, afin de rendre toute la démarche la plus reproductible possible.
 
 Le tutoriel créé par claude, 30min plus tard ne me convenait pas car il prenait trop le lecteur par la main, il a généré un dossier contenait tout les programmes à executer un à un pour que tout fonctionne uniquement sur la fameuse base "hotel" avec le html, css js déjà tout préparé et prémaché.
  je lui ai donc demandé de changer son tutoriel pour un tutoriel qui explique mieux comment les choses fonctionne et sans générer de dossier déjà tout fait.
 
-#Le tutoriel ne convient pas, tu guides trop. Tu "forces" le lecteur a faire un projet autour des hôtels alors que je veux quelque chose de modulable au possible, tu dois expliquer chaque partie du code pour que un utilisateur qui n'y connait rien puisse reproduire en fonction de ce qu'il veut faire, par exemple dans la #partie 02_structure tu créés la géométrie de la façon suivante : 
-#geom         geometry(Point, 2154) NOT NULL     -- Lambert-93
-#Si je ne veux pas faire d'hôtel avec un point mais un réseau de ligne, je ne pense pas que cette ligne de code fonctionne car ce sera une polyligne.
-#Recommence le tutoriel en expliquant COMMENT faire les choses pas en MONTRANT comment les faire.
-#Ne génère pas de programme ou page déjà toute faite, il faut que l'utilisateur les fasse de lui même grâce au pdf uniquement et que ça fonctionne car l'explication est clair en fonction de ces propres besoins
+> Le tutoriel ne convient pas, tu guides trop. Tu "forces" le lecteur a faire un projet autour des hôtels alors que je veux quelque chose de modulable au possible, tu dois expliquer chaque partie du code pour que un utilisateur qui n'y connait rien puisse reproduire en fonction de ce qu'il veut faire, par exemple dans la > partie 02_structure tu créés la géométrie de la façon suivante : 
+> geom         geometry(Point, 2154) NOT NULL     -- Lambert-93
+> Si je ne veux pas faire d'hôtel avec un point mais un réseau de ligne, je ne pense pas que cette ligne de code fonctionne car ce sera une polyligne.
+> Recommence le tutoriel en expliquant COMMENT faire les choses pas en MONTRANT comment les faire.
+> Ne génère pas de programme ou page déjà toute faite, il faut que l'utilisateur les fasse de lui même grâce au pdf uniquement et que ça fonctionne car l'explication est clair en fonction de ces propres besoins
 
 
 
