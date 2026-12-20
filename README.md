@@ -98,3 +98,6 @@ J'ai donc demandé à l'IA de modifier encore une fois le tuto en étant plus "p
 Et voici donc le tutoriel pdf nouvellement généré : 
 [Guide_WebSIG_local_methode-1.pdf](https://github.com/user-attachments/files/35938748/Guide_WebSIG_local_methode-1.pdf)
 
+20 Décembre 2026 
+Décision d'organisation du travail en distanciel. 
+Création du branche personnelle nous permettant de travailler et d'apprendre sur le WebSIG chacun de notre côté et de partager rapidement les solutions qui sont trouvés. 
