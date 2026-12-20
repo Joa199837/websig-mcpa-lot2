@@ -1,0 +1,56 @@
+html, body {
+    height: 100%;
+    margin:0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+body {
+    display:flex;
+    flex-direction: column;
+}
+header {
+    padding :6px 14px;
+    background: #24323f;
+    color:white;
+}
+header h1{
+    margin:0;
+    font-size:1.2rem;
+}
+#statut {
+    margin:2px 0 0;
+    font-size: 0.85rem;
+}
+main {
+    flex:1;
+    display:flex;
+    min-height: 0;
+    flex-direction:column; /*permet de faire des bloques en colonne, en défaut se met en ligne (row) (20/12)*/
+    overflow: hidden; /*permet de mettres une bordure arrondie sans que les éléments en anles droits débordes(20/12)*/
+}
+
+.cadre{
+    background-color: #a72424;
+}
+
+.carte{
+    display: flex;
+    margin: 5px;
+    flex: 1; /*prend toute la hauteur du cadre (20/12)*/
+}
+
+#carte{
+    flex:1; /*prend tout le cadre (20/12)*/
+}
+
+#legende {
+    width: 250px;
+    overflow-y:auto;
+    padding:8px;
+    border-left:1px solid #a72424;
+    background-color: aquamarine;
+}
+#legende img{
+    display:block;
+    max-width: 100%;
+    margin-bottom:8px;
+}
