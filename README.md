@@ -108,6 +108,7 @@ Création du branche personnelle nous permettant de travailler et d'apprendre su
 Ajout de bootstrap, permet de répondre à la demande d'utilisation sur téléphone ou tablette. 
 A récupérer dans la branche Audrey. 
 Dézipper, à ajouter dans site > lib > _dézipper ici_
+
  Dans le HTML ajout : 
-  *<link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css">*
+  link rel="stylesheet" href="lib/bootstrap/css/bootstrap.min.css"
       à mettre avant les link leaftlet et syle.css
