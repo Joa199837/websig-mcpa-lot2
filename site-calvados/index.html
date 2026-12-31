@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <!-- Pour que la page s'adapte au téléphone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Au-delà de la plage</title>
+    <!-- Style de Leaflet, puis le nôtre -->
+    <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Bandeau du haut -->
+<header>
+    <div>
+        <h1 id="titre">Au-delà de la plage</h1>
+        <p>Le patrimoine de Normandie-Cabourg-Pays d’Auge, de la côte à l’arrière-pays</p>
+    </div>
+    <!-- Ouvre la fenêtre "apropos" en bas de ce fichier -->
+    <button type="button" class="bouton-apropos" popovertarget="apropos">À propos</button>
+</header>
+
+<!-- Présentation : on clique sur le titre pour la replier -->
+<details class="presentation" open>
+    <summary>Présentation du territoire</summary>
+    <p>Au bord de la Manche, Cabourg et Houlgate deviennent des stations balnéaires dans les années 1850, avec leurs grands hôtels et leurs villas. À quelques kilomètres commence le Pays d’Auge : des villages à pans de bois comme Beuvron-en-Auge, des manoirs, des halles et des églises.</p>
+</details>
+
+<!-- Onglets : la classe "actif" va sur l'onglet ouvert -->
+<nav class="onglets">
+    <button type="button" data-vue="tout" class="actif">Tout voir</button>
+    <button type="button" data-vue="proche">Près de moi</button>
+    <button type="button" data-vue="offices">Offices de tourisme</button>
+    <button type="button" data-vue="classes">Monuments <span class="long">historiques</span> classés</button>
+    <button type="button" data-vue="inscrits">Monuments <span class="long">historiques</span> inscrits</button>
+    <button type="button" data-vue="villas">Villas balnéaires</button>
+</nav>
+
+<main>
+
+    <!-- Colonne de gauche -->
+    <div id="panneau">
+
+        <!-- Caché au départ, affiché avec l'onglet "Près de moi" -->
+        <div id="proche" hidden>
+            <button type="button" id="me-localiser" class="bouton">Me localiser</button>
+            <ul id="resultats"></ul>
+        </div>
+
+        <!-- Messages écrits par le JavaScript -->
+        <p id="statut"></p>
+
+        <!-- Cases à cocher -->
+        <div class="bloc-filtres">
+            <h2>Filtres</h2>
+            <ul id="filtres">
+                <li><label><input type="checkbox" value="classe" checked> Monuments classés <span class="nombre"></span></label></li>
+                <li><label><input type="checkbox" value="inscrit" checked> Monuments inscrits <span class="nombre"></span></label></li>
+                <li><label><input type="checkbox" value="villa" checked> Villas balnéaires <span class="nombre"></span></label></li>
+                <li><label><input type="checkbox" value="vue" checked> Points de vue <span class="nombre"></span></label></li>
+                <li><label><input type="checkbox" value="office" checked> Offices de tourisme <span class="nombre"></span></label></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Carte et légende -->
+    <div class="cadre">
+        <div id="carte"></div>
+
+        <details class="legende-carte" open>
+            <summary>Légende</summary>
+            <ul>
+                <li><img src="img/classe.svg" alt=""> Monuments classés</li>
+                <li><img src="img/inscrit.svg" alt=""> Monuments inscrits</li>
+                <li><img src="img/villa.svg" alt=""> Villas balnéaires</li>
+                <li><img src="img/vue.svg" alt=""> Points de vue</li>
+                <li><img src="img/office.svg" alt=""> Offices de tourisme</li>
+                <li><span class="couleur cote"></span> Communes de la côte</li>
+                <li><span class="couleur terre"></span> Communes de l’arrière-pays</li>
+            </ul>
+            <!-- Rempli par le JavaScript -->
+            <div id="legende"></div>
+        </details>
+    </div>
+
+</main>
+
+<!-- Barre du bas : on clique dessus pour l'ouvrir -->
+<details class="commentaires">
+    <summary>Commentaires et sources</summary>
+    <div class="commentaires-contenu">
+        <div class="colonne">
+            <h2>Commentaires</h2>
+            <p>Six des neuf monuments classés se trouvent dans l’arrière-pays, et non dans les communes de la côte.</p>
+            <p>Un monument historique est classé ou inscrit. Classé est le plus haut niveau de protection, inscrit est le premier.</p>
+            <p>Les villas balnéaires sont peu recensées dans les données ouvertes : la liste est incomplète et plusieurs noms restent à vérifier.</p>
+        </div>
+        <div class="colonne">
+            <h2>Sources</h2>
+            <p>Monuments historiques : ministère de la Culture, base Mérimée</p>
+            <p>Villas : OpenStreetMap et base Mérimée</p>
+            <p>Limites des communes : geo.api.gouv.fr</p>
+            <p>Points de vue et offices de tourisme : à compléter</p>
+            <p>Fonds de carte : IGN et OpenStreetMap</p>
+            <button type="button" class="lien" popovertarget="apropos">Voir les licences et les dates</button>
+        </div>
+    </div>
+</details>
+
+<!-- Fenêtre À propos, cachée au départ -->
+<div id="apropos" popover>
+    <h2>À propos</h2>
+    <p>Projet étudiant réalisé pour une commande fictive de la communauté de communes Normandie-Cabourg-Pays d’Auge.</p>
+    <table>
+        <tr><th>Données</th><th>Source</th><th>Licence</th><th>Date</th></tr>
+        <tr><td>Monuments historiques</td><td>Ministère de la Culture, base Mérimée</td><td>Licence Ouverte 2.0</td><td>7 déc. 2026</td></tr>
+        <tr><td>Villas</td><td>OpenStreetMap, base Mérimée</td><td>ODbL 1.0, Licence Ouverte 2.0</td><td>11 déc. 2026</td></tr>
+        <tr><td>Communes</td><td>geo.api.gouv.fr</td><td>Licence Ouverte 2.0</td><td>28 déc. 2026</td></tr>
+        <tr><td>Points de vue, offices</td><td>À compléter</td><td>À compléter</td><td>À compléter</td></tr>
+    </table>
+    <h3>Équipe</h3>
+    <p>À compléter.</p>
+    <button type="button" class="bouton" popovertarget="apropos">Fermer</button>
+</div>
+
+<!-- Leaflet, puis notre JavaScript -->
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

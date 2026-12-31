@@ -1,0 +1,534 @@
+/* WebSIG NCPA - lot 2 : patrimoine et tourisme
+
+   Couleurs du site :
+   #12454e  bleu pétrole (bandeau, textes)
+   #2c6f75  bleu plus clair (liens, survol)
+   #a88640  doré (bordures)
+   #51666a  gris (textes secondaires)
+   #eef2ef  gris très clair (fonds)
+   #d5deda  gris clair (lignes) */
+
+
+/* --- Police --- */
+
+@font-face {
+    font-family: "EB Garamond";
+    src: url("../fonts/eb-garamond-latin-400-normal.woff2");
+    font-weight: 400;
+}
+@font-face {
+    font-family: "EB Garamond";
+    src: url("../fonts/eb-garamond-latin-500-normal.woff2");
+    font-weight: 500;
+}
+
+
+/* --- Base --- */
+
+/* La taille d'un bloc compte ses marges intérieures */
+* {
+    box-sizing: border-box;
+}
+
+/* Les blocs sont les uns sous les autres, sur toute la hauteur de l'écran */
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    font-family: "EB Garamond", Garamond, Cambria, serif;
+    font-size: 20px;
+    line-height: 1.3;
+    color: #12454e;
+    background: white;
+}
+
+h1, h2, h3, p, ul {
+    margin: 0;
+}
+h1, h2, h3, summary {
+    font-weight: 500;
+}
+h2 {
+    margin-bottom: 6px;
+    font-size: 28px;
+}
+ul {
+    padding: 0;
+    list-style: none;
+}
+button {
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+summary {
+    cursor: pointer;
+}
+
+/* Bouton plein */
+.bouton {
+    padding: 10px 24px;
+    background: #12454e;
+    color: white;
+    border: none;
+}
+.bouton:hover {
+    background: #2c6f75;
+}
+
+
+/* --- Bandeau --- */
+
+/* Titre à gauche, bouton à droite */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background: #12454e;
+    color: white;
+}
+header h1 {
+    font-size: 48px;
+    line-height: 1.1;
+}
+.bouton-apropos {
+    padding: 8px 20px;
+    background: none;
+    color: white;
+    border: 1px solid #a88640;
+}
+.bouton-apropos:hover {
+    background: white;
+    color: #12454e;
+}
+
+
+/* --- Présentation --- */
+
+.presentation {
+    padding: 8px 28px;
+    background: #eef2ef;
+}
+.presentation summary {
+    font-size: 22px;
+}
+.presentation p {
+    max-width: 1080px;
+}
+
+
+/* --- Onglets --- */
+
+.onglets {
+    display: flex;
+    gap: 34px;
+    padding: 0 28px;
+    border-bottom: 1px solid #d5deda;
+}
+/* Bordure transparente pour que rien ne bouge quand elle devient dorée */
+.onglets button {
+    padding: 10px 2px 8px;
+    background: none;
+    color: #51666a;
+    border: none;
+    border-bottom: 3px solid transparent;
+}
+.onglets button:hover {
+    color: #12454e;
+}
+.onglets .actif {
+    color: #12454e;
+    border-bottom-color: #a88640;
+}
+
+
+/* --- Page : panneau à gauche, carte à droite --- */
+
+/* flex: 1 = prend toute la place qui reste */
+main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+#panneau {
+    width: 360px;
+    padding: 22px 24px 22px 28px;
+    overflow-y: auto;
+}
+/* relative : sert de repère pour placer la légende */
+.cadre {
+    position: relative;
+    flex: 1;
+    border-left: 1px solid #d5deda;
+}
+#carte {
+    height: 100%;
+    font-family: inherit;
+    background: #eef2ef;
+}
+
+
+/* --- Filtres --- */
+
+.bloc-filtres {
+    padding: 16px 18px;
+    border: 1px solid #a88640;
+}
+#filtres label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    cursor: pointer;
+}
+#filtres label:hover {
+    background: #eef2ef;
+}
+#filtres input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #2c6f75;
+}
+/* margin-left: auto pousse le nombre à droite */
+.nombre {
+    margin-left: auto;
+    color: #51666a;
+}
+#statut {
+    margin-bottom: 8px;
+    color: #51666a;
+}
+
+
+/* --- Près de moi --- */
+
+#proche {
+    margin-bottom: 16px;
+}
+#me-localiser {
+    width: 100%;
+}
+#resultats button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 0;
+    text-align: left;
+    color: #12454e;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #d5deda;
+}
+#resultats button:hover {
+    background: #eef2ef;
+}
+#resultats img {
+    width: 26px;
+}
+#resultats .distance {
+    margin-left: auto;
+    color: #51666a;
+    white-space: nowrap;
+}
+
+
+/* --- Légende --- */
+
+/* Posée sur la carte, en haut à gauche */
+.legende-carte {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 450;
+    padding: 8px 14px;
+    font-size: 17px;
+    background: white;
+    border: 1px solid #a88640;
+}
+.legende-carte li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 28px;
+}
+.legende-carte summary {
+    font-size: 20px;
+}
+.legende-carte li img {
+    width: 22px;
+}
+.couleur {
+    width: 22px;
+    height: 15px;
+    border: 1px solid #12454e;
+}
+.cote {
+    background: #e1d5bd;
+}
+.terre {
+    background: #cbdad0;
+}
+
+
+/* --- Carte (éléments créés par Leaflet) --- */
+
+/* Fond de carte moins coloré, pour mieux voir les lieux */
+.leaflet-tile-pane {
+    filter: grayscale(55%);
+}
+
+/* Noms écrits sur la carte, avec un contour blanc */
+.nom-zone {
+    font-size: 32px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #12454e;
+    text-shadow: 0 0 4px white, 0 0 4px white;
+}
+
+/* Boutons + et - en bas à droite, sinon ils sont sous la légende */
+.leaflet-top.leaflet-left {
+    top: auto;
+    left: auto;
+    right: 10px;
+    bottom: 40px;
+}
+.leaflet-container .leaflet-bar a {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    color: #12454e;
+}
+.leaflet-container .leaflet-bar,
+.leaflet-container .leaflet-control-layers {
+    border: 1px solid #a88640;
+    border-radius: 0;
+}
+.leaflet-control-layers {
+    font-size: 18px;
+}
+.leaflet-container .leaflet-control-attribution,
+.leaflet-control-scale {
+    font-size: 16px;
+}
+
+/* Popups */
+.leaflet-popup-content-wrapper {
+    border: 1px solid #a88640;
+    border-radius: 0;
+    color: #12454e;
+}
+.leaflet-popup-content {
+    margin: 16px 18px;
+    font-size: 19px;
+}
+.leaflet-container .leaflet-popup-content p {
+    margin: 0;
+}
+.popup-type {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #51666a;
+}
+.popup-type img {
+    width: 22px;
+}
+.popup-nom,
+.leaflet-popup-content b {
+    font-size: 25px;
+    font-weight: 500;
+}
+.leaflet-popup-content th {
+    padding-right: 10px;
+    font-weight: 400;
+    text-align: left;
+    color: #51666a;
+}
+
+
+/* --- Commentaires et sources --- */
+
+.commentaires {
+    position: relative;
+    z-index: 1100;
+    background: #eef2ef;
+    border-top: 1px solid #d5deda;
+}
+.commentaires summary {
+    padding: 7px 28px;
+}
+/* bottom: 100% : le texte s'ouvre au-dessus de la barre */
+.commentaires-contenu {
+    position: absolute;
+    bottom: 100%;
+    display: flex;
+    gap: 48px;
+    width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 20px 28px;
+    background: white;
+    border-top: 1px solid #a88640;
+}
+.colonne {
+    flex: 1;
+}
+.colonne p {
+    margin-bottom: 8px;
+}
+/* Bouton qui ressemble à un lien */
+.lien {
+    padding: 0;
+    background: none;
+    border: none;
+    color: #2c6f75;
+    text-decoration: underline;
+}
+
+
+/* --- À propos --- */
+
+#apropos {
+    max-width: 760px;
+    padding: 28px 32px;
+    color: #12454e;
+    border: 1px solid #a88640;
+}
+/* Fond sombre derrière la fenêtre */
+#apropos::backdrop {
+    background: rgba(18, 69, 78, 0.6);
+}
+#apropos table {
+    width: 100%;
+    margin: 12px 0;
+    border-collapse: collapse;
+    font-size: 18px;
+}
+#apropos th,
+#apropos td {
+    padding: 8px 10px 8px 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #d5deda;
+}
+#apropos th {
+    font-weight: 400;
+    color: #51666a;
+}
+#apropos .bouton {
+    margin-top: 16px;
+}
+
+
+/* --- Écrans moyens --- */
+
+@media (max-width: 1180px) {
+    .onglets {
+        gap: 18px;
+    }
+    /* On cache le mot "historiques" pour gagner de la place */
+    .long {
+        display: none;
+    }
+}
+
+
+/* --- Téléphone et tablette --- */
+
+@media (max-width: 900px) {
+    body {
+        height: auto;
+    }
+    header {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+    header h1 {
+        font-size: 34px;
+    }
+    header p {
+        font-size: 18px;
+        line-height: 1.1;
+    }
+    .bouton-apropos {
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    /* Deux onglets par ligne */
+    .onglets {
+        flex-wrap: wrap;
+        gap: 0;
+        padding: 0 14px;
+    }
+    .onglets button {
+        width: 50%;
+    }
+
+    /* La carte passe au-dessus des filtres */
+    main {
+        flex-direction: column-reverse;
+    }
+    #panneau {
+        width: 100%;
+        padding: 14px;
+    }
+    .cadre {
+        border: none;
+    }
+    #carte {
+        height: 55vh;
+    }
+
+    /* La légende passe sous la carte, sur deux colonnes */
+    .legende-carte {
+        position: static;
+        border: none;
+        border-bottom: 1px solid #a88640;
+    }
+    .legende-carte ul {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .legende-carte li {
+        width: 50%;
+    }
+    .legende-carte li:last-child {
+        width: 100%;
+    }
+    .nom-zone {
+        display: none;
+    }
+
+    /* La présentation et les commentaires vont en bas de la page */
+    .presentation {
+        order: 1;
+        padding: 14px;
+    }
+    .commentaires {
+        order: 2;
+    }
+    .commentaires summary {
+        padding: 14px;
+        font-size: 22px;
+    }
+    .commentaires-contenu {
+        position: static;
+        flex-direction: column;
+        gap: 14px;
+        max-height: none;
+        padding: 14px;
+    }
+
+    #apropos {
+        padding: 16px;
+    }
+    #apropos table {
+        font-size: 15px;
+    }
+}
